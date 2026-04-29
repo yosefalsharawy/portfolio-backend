@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Youssef Mohamed Elsharawy | Software Engineer</title>
+		<link rel="stylesheet" href="style.css" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div class="bg-image-overlay"></div>
+
+		<nav class="navbar">
+			<div class="logo">Youssef<span>.</span></div>
+			<ul class="nav-links">
+				<li><a href="#home">Home</a></li>
+				<li><a href="#services">Services</a></li>
+				<li><a href="#projects">Projects</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+			<div class="nav-socials">
+				<a
+					href="https://www.linkedin.com/in/youssef-mohamed-elsharawy-0518a6352/"
+					target="_blank"
+					class="social-btn"
+					>LinkedIn</a
+				>
+				<a
+					href="https://github.com/yosefalsharawy"
+					target="_blank"
+					class="social-btn"
+					>GitHub</a
+				>
+			</div>
+		</nav>
+
+		<header id="home" class="hero">
+			<div class="hero-content reveal">
+				<span class="role-tag">Software Engineer</span>
+				<h1>Youssef Mohamed Elsharawy</h1>
+				<p>
+					Developing high-performance solutions with the MEAN stack. I bridge
+					the gap between complex backend logic and seamless user interfaces.
+				</p>
+				<div class="hero-btns">
+					<a href="#projects" class="primary-btn">View Projects</a>
+					<a href="#contact" class="secondary-btn">Let's Talk</a>
+				</div>
+			</div>
+		</header>
+
+		<section id="services" class="services">
+			<h2 class="section-title reveal">Professional Services</h2>
+			<div class="services-grid">
+				<div class="service-card reveal">
+					<div class="service-icon">01</div>
+					<h3>Full-Stack Systems</h3>
+					<p>
+						Building scalable applications using MongoDB, Express, Angular, and
+						Node.js.
+					</p>
+				</div>
+				<div class="service-card reveal">
+					<div class="service-icon">02</div>
+					<h3>API Architecture</h3>
+					<p>
+						Designing secure, high-concurrency RESTful APIs for modern web
+						platforms.
+					</p>
+				</div>
+				<div class="service-card reveal">
+					<div class="service-icon">03</div>
+					<h3>System Integration</h3>
+					<p>
+						Structuring complex data into high-speed searchable digital archive
+						engines.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="projects" class="projects">
+			<h2 class="section-title reveal">Featured Engineering</h2>
+			<div class="projects-container">
+				<div class="project-box reveal">
+					<div class="project-img-container">
+						<img
+							src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+							alt="E-commerce Analytics"
+						/>
+					</div>
+					<div class="project-info">
+						<span class="tech">MEAN STACK</span>
+						<h3>Mini E-Commerce Store</h3>
+						<p>
+							An optimized storefront focusing on load speeds and state
+							management.
+						</p>
+						<a href="#" class="view-project">View Case Study →</a>
+					</div>
+				</div>
+
+				<div class="project-box reveal">
+					<div class="project-img-container">
+						<img
+							src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800"
+							alt="Server Infrastructure"
+						/>
+					</div>
+					<div class="project-info">
+						<span class="tech">NODE.JS / MONGODB</span>
+						<h3>Digital Archive System</h3>
+						<p>
+							Database engine designed for rapid retrieval of legal and
+							historical documents.
+						</p>
+						<a href="#" class="view-project">View Case Study →</a>
+					</div>
+				</div>
+
+				<div class="project-box reveal">
+					<div class="project-img-container">
+						<img
+							src="https://images.unsplash.com/photo-1504868584819-f8e90526354c?auto=format&fit=crop&q=80&w=800"
+							alt="Data Dashboard"
+						/>
+					</div>
+					<div class="project-info">
+						<span class="tech">ANGULAR</span>
+						<h3>Enterprise Analytics</h3>
+						<p>
+							Real-time data visualization platform for monitoring system
+							metrics.
+						</p>
+						<a href="#" class="view-project">View Case Study →</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer id="contact" class="contact-footer reveal">
+			<div class="contact-content">
+				<h2>Start a Project</h2>
+				<p>Interested in working together? Let's build something great.</p>
+				<a href="mailto:yosefalsharawy@gmail.com" class="contact-btn"
+					>Get In Touch</a
+				>
+			</div>
+		</footer>
+
+		<script>
+			// Mouse Tracking Glow
+			document
+				.querySelectorAll('.project-box, .service-card')
+				.forEach((card) => {
+					card.addEventListener('mousemove', (e) => {
+						const rect = card.getBoundingClientRect();
+						const x = ((e.clientX - rect.left) / card.clientWidth) * 100;
+						const y = ((e.clientY - rect.top) / card.clientHeight) * 100;
+						card.style.setProperty('--mouse-x', `${x}%`);
+						card.style.setProperty('--mouse-y', `${y}%`);
+					});
+				});
+
+			// Staggered Scroll Reveal
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry, index) => {
+						if (entry.isIntersecting) {
+							setTimeout(() => {
+								entry.target.classList.add('active');
+							}, index * 100);
+						}
+					});
+				},
+				{ threshold: 0.1 },
+			);
+
+			document
+				.querySelectorAll('.reveal')
+				.forEach((el) => observer.observe(el));
+		</script>
+	</body>
+</html>
